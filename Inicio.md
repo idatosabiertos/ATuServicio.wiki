@@ -26,26 +26,58 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 
 
 ## Diagrama de base de datos   
-
-![alt text](https://github.com/idatosabiertos/ATuServicio/blob/develop/doc/MEER.jpg "Diagrama de base de datos")
 [/db/schema.rb](https://github.com/idatosabiertos/ATuServicio/blob/develop/db/schema.rb)
+![alt text](https://github.com/idatosabiertos/ATuServicio/blob/develop/doc/MEER.jpg "Diagrama de base de datos")
 
-### Provider 
-Esta tabla hace referencia al Proveedor de servicio de salud (Ej: ASSE, Española, Casmu, etc).
+	### Provider 
+	Esta tabla hace referencia al Proveedor de servicio de salud (Ej: ASSE, Española, Casmu, etc).
 
-### Sites
-Esta tabla contiene las sucursales de cada proveedor de salud.
+	### Sites
+	Esta tabla contiene las sucursales de cada proveedor de salud.
 
-### States
-Esta tabla contiene los departamentos de Uruguay, que corresponden con la ubicación de cada sucursal.
+	### States
+	Esta tabla contiene los departamentos de Uruguay, que corresponden con la ubicación de cada sucursal.
 
-## Provide Maximus 
-Esta tabla contiene los valores máximos de cada proveedor para poder compararlos en la página de inicio.
+	## Provide Maximus 
+	Esta tabla contiene los valores máximos de cada proveedor para poder compararlos en la página de inicio.
 
 
-## Importar datos
+## Datos
+[Los datos utilizados](https://catalogodatos.gub.uy/dataset/movilidad-regulada-2016) son extraídos anualmente del [catálogo de datos abiertos de Uruguay](https://catalogodatos.gub.uy)
 
-## Configuración y CSV's
+### Archivos CSV
+	**estructura.csv**
+	Datos de estructura de los proveedores. Se usa para importar proveedores (ASSE, Española, Casmu, etc.), se mapean al objeto Provider.
+
+	**sedes.csv**
+	Datos de sedes (id, dirección, departamento, localildad, nivel, servicios), se mapean al objeto Site.
+
+	**metas.csv**
+	Metas asistenciales (porcentaje de afiliados, etc.). Datos que se agregan al objeto Provider.
+
+	**precios.csv**
+	Precios de tickets para medicamntos, consultas, demás. Datos que se agregan al objeto Provider.
+
+	**tiempos_espera.csv**
+	Tiempos de espera. Datos que se agregan al objeto Provider.
+
+	**satisfaccion_derechos.csv**
+	Satisfacción de derechos de usuario (conformidad con disponiblidad, evaluación de tiempos de espera, etc.). Datos que se agregan al objeto Provider.
+
+	**rrhh.csv**
+	Recursos Humanos, cargos de médicos generales, de familia, etc. Datos que se agregan al objeto Provider.
+
+	**solicitud_consultas.csv**
+	Solicitud de consultas (reserva presencial, telefónica, web). Datos que se agregan al objeto Provider.
+
+### Mapeo CSV - base de datos
+En [/config/metadata.yml](https://github.com/idatosabiertos/ATuServicio/blob/master/config/metadata.yml) encontramos el mapeo de las columnas de cada CSV a su tabla correspondiente en la base de datos, en donde por cada archivo se tiene:
+
+   * `title` - Nombre del archivo CSV (Ejemplo: "Estructura", "Metas Asistenciales") 
+   * `description` - Nombre de la columna en el CSV
+   * `columns` - Nombre de la columna en el objeto (y la BD)
+   * `definition` - Los tipos de cada columna (text, boolean, decimal, etc)
+
 
 ### /config/metadata.yml
 Definición de los metadatos. Mapea archivos CSV a datos. Las llaves son los nombres de los archivos csv's a importar, y ahí se encuentra la estructura a la que vamos a transformar las cosas:
@@ -56,37 +88,10 @@ Definición de los metadatos. Mapea archivos CSV a datos. Las llaves son los nom
  :satisfaccion_derechos, :rrhh, :solicitud_consultas]
 ```
 
-Cada elemento tiene 4 grupos:
-* `title` - Ejemplo: "Estructura", "Metas Asistenciales"
-* `description` - Descripción que mapea a cada columna
-* `columns` - Nombre de la columna en el objeto (y la BD)
-* `definition` - Los tipos de cada columna (text, boolean, decimal)
 
 Estos datos se cargan en `config/initializers/metadata.rb` en el array `METADATA`.
 
-### estructura.csv
-Datos de estructura de los proveedores. Se usa para importar proveedores (ASSE, Española, Casmu, etc.), se mapean al objeto Provider.
 
-### sedes.csv
-Datos de sedes (id, dirección, departamento, localildad, nivel, servicios), se mapean al objeto Site.
-
-### metas.csv
-Metas asistenciales (porcentaje de afiliados, etc.). Datos que se agregan al objeto Provider.
-
-### precios.csv
-Precios de tickets para medicamntos, consultas, demás. Datos que se agregan al objeto Provider.
-
-### tiempos_espera.csv
-Tiempos de espera. Datos que se agregan al objeto Provider.
-
-### satisfaccion_derechos.csv
-Satisfacción de derechos de usuario (conformidad con disponiblidad, evaluación de tiempos de espera, etc.). Datos que se agregan al objeto Provider.
-
-### rrhh.csv
-Recursos Humanos, cargos de médicos generales, de familia, etc. Datos que se agregan al objeto Provider.
-
-### solicitud_consultas.csv
-Solicitud de consultas (reserva presencial, telefónica, web). Datos que se agregan al objeto Provider.
 
 ## Importando los datos
 
