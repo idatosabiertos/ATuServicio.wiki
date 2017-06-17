@@ -45,31 +45,16 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 ## Datos
 [Los datos utilizados](https://catalogodatos.gub.uy/dataset/movilidad-regulada-2016) son extraídos anualmente del [catálogo de datos abiertos de Uruguay](https://catalogodatos.gub.uy)
 
-### Archivos CSV
+### Archivos CSV 
 
-	### estructura.csv
-	Datos de estructura de los proveedores. Se usa para importar proveedores (ASSE, Española, Casmu, etc.), se mapean al objeto Provider.
-
-	### sedes.csv
-	Datos de sedes (id, dirección, departamento, localildad, nivel, servicios), se mapean al objeto Site.
-
-	### metas.csv
-	Metas asistenciales (porcentaje de afiliados, etc.). Datos que se agregan al objeto Provider.
-
-	### precios.csv
-	Precios de tickets para medicamentos, consultas, demás. Datos que se agregan al objeto Provider.
-
-	### tiempos_espera.csv
-	Tiempos de espera. Datos que se agregan al objeto Provider.
-
-	### satisfaccion_derechos.csv
-	Satisfacción de derechos de usuario (conformidad con disponiblidad, evaluación de tiempos de espera, etc.). Datos que se agregan al objeto Provider.
-
-	### rrhh.csv
-	Recursos Humanos, cargos de médicos generales, de familia, etc. Datos que se agregan al objeto Provider.
-
-	### solicitud_consultas.csv
-	Solicitud de consultas (reserva presencial, telefónica, web). Datos que se agregan al objeto Provider.
+1. **estructura.csv** Datos de estructura de los proveedores. Se usa para importar proveedores (ASSE, Española, Casmu, etc.), se mapean al objeto **Provider**.
+2. **sedes.csv** Datos de sedes (id, dirección, departamento, localildad, nivel, servicios), se mapean al objeto **Site**.
+3. **metas.csv** Metas asistenciales (porcentaje de afiliados, etc.). Datos que se agregan al objeto **Provider**.
+4. **precios.csv** Precios de tickets para medicamentos, consultas, demás. Datos que se agregan al objeto **Provider**.
+5. **tiempos_espera.csv** Tiempos de espera. Datos que se agregan al objeto **Provider**.
+6. **satisfaccion_derechos.csv** Satisfacción de derechos de usuario (conformidad con disponiblidad, evaluación de tiempos de espera, etc.). Datos que se agregan al objeto **Provider**.
+7. **rrhh.csv** Recursos Humanos, cargos de médicos generales, de familia, etc. Datos que se agregan al objeto **Provider**.
+8. **solicitud_consultas.csv** Solicitud de consultas (reserva presencial, telefónica, web). Datos que se agregan al objeto **Provider**.
 
 ### Mapeo CSV - base de datos
 En [/config/metadata.yml](https://github.com/idatosabiertos/ATuServicio/blob/master/config/metadata.yml) encontramos el mapeo de las columnas de cada CSV a su tabla correspondiente en la base de datos, en donde por cada archivo se tiene:
@@ -80,22 +65,7 @@ En [/config/metadata.yml](https://github.com/idatosabiertos/ATuServicio/blob/mas
    * `definition` - Los tipos de cada columna (text, boolean, decimal, etc)
 
 
-### /config/metadata.yml
-Definición de los metadatos. Mapea archivos CSV a datos. Las llaves son los nombres de los archivos csv's a importar, y ahí se encuentra la estructura a la que vamos a transformar las cosas:
-
-```ruby
-2.2.2 :005 > METADATA.keys
- => [:estructura, :metas, :precios, :sedes, :tiempos_espera,
- :satisfaccion_derechos, :rrhh, :solicitud_consultas]
-```
-
-
-Estos datos se cargan en `config/initializers/metadata.rb` en el array `METADATA`.
-
-
-
-## Importando los datos
-
+### Importando los datos
 En el directorio `lib/` del proyecto hay un script `convert.sh` que convierte todos los archivos CSV de su encoding a utf-8 para Ruby. A su vez, hay que fijarse bien el tema de las comas, punto y coma y punto para separadores de columna y decimales.
 
 ## Logos
@@ -109,5 +79,93 @@ Los logos deben ir en el directorio `app/assets/images/logos` con el siguiente f
 Archivos PNG nombre sólo letras (sin acentos ni símbolos) y separado del ID de proveedor (por practicidad).
 
 ## Dependencias
+ATuServicio usa código fuente de los siguientes proyectos:
 
-Ver COPYRIGHT.md
+### jQuery JavaScript Library
+http://jquery.com/
+
+```
+Includes Sizzle.js
+http://sizzlejs.com/
+
+Copyright 2005, 2014 jQuery Foundation, Inc. and other contributors
+Released under the MIT license
+http://jquery.org/license
+```
+
+### jQuery UI Core
+http://jqueryui.com
+
+```
+Copyright jQuery Foundation and other contributors
+Released under the MIT license.
+http://jquery.org/license
+
+http://api.jqueryui.com/category/ui-core/
+```
+
+### jQuery UI Widget
+```
+Copyright jQuery Foundation and other contributors
+Released under the MIT license.
+http://jquery.org/license
+
+http://api.jqueryui.com/jQuery.widget/
+```
+
+### jQuery UI Position
+http://jqueryui.com
+
+```
+Copyright jQuery Foundation and other contributors
+Released under the MIT license.
+http://jquery.org/license
+
+http://api.jqueryui.com/position/
+```
+
+### jQuery UI Menu
+http://jqueryui.com
+
+```
+Copyright jQuery Foundation and other contributors
+Released under the MIT license.
+http://jquery.org/license
+
+http://api.jqueryui.com/menu/
+```
+
+### jQuery UI Autocomplete
+http://jqueryui.com
+
+```
+Copyright jQuery Foundation and other contributors
+Released under the MIT license.
+http://jquery.org/license
+
+http://api.jqueryui.com/autocomplete/
+```
+
+### Intro.js
+https://github.com/usablica/intro.js
+
+```
+MIT licensed
+
+Copyright (C) 2013 usabli.ca - A weekend project by Afshin Mehrabani (@afshinmeh)
+```
+
+###  Bootstrap v3.3.6
+http://getbootstrap.com
+```
+Copyright 2011-2015 Twitter, Inc.
+Licensed under the MIT license
+```
+
+### Sizzle CSS Selector Engine
+http://sizzlejs.com/
+```
+Copyright 2008, 2014 jQuery Foundation, Inc. and other contributors
+Released under the MIT license
+http://jquery.org/license
+```
