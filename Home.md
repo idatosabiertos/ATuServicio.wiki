@@ -1,6 +1,4 @@
-ATuServicio wiki!
-
-# [A Tu Servicio](http://atuservicio.uy/) [![Build Status](https://travis-ci.org/idatosabiertos/ATuServicio.svg?branch=develop)](https://travis-ci.org/idatosabiertos/ATuServicio)
+#A Tu Servicio
 
 Sistema para visualización de datos del Sistema Nacional Integrado de Salud desarrollada por [DATA](https://www.datauy.org/) en convenio con la **DGSNIS** del [Ministerio de Salud Pública](http://www.msp.gub.uy/
 ).
