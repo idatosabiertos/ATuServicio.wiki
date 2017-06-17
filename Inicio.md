@@ -25,8 +25,8 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 6. Navegar a http://localhost:3000
 
 
-## Diagrama de base de datos   
-[/db/schema.rb](https://github.com/idatosabiertos/ATuServicio/blob/develop/db/schema.rb)
+## Diagrama de base de datos [/db/schema.rb](https://github.com/idatosabiertos/ATuServicio/blob/develop/db/schema.rb)
+
 ![alt text](https://github.com/idatosabiertos/ATuServicio/blob/develop/doc/MEER.jpg "Diagrama de base de datos")
 
 	### Provider
@@ -66,17 +66,16 @@ En [/config/metadata.yml](https://github.com/idatosabiertos/ATuServicio/blob/mas
 
 
 ### Importando los datos
-En el directorio `lib/` del proyecto hay un script `convert.sh` que convierte todos los archivos CSV de su encoding a utf-8 para Ruby. A su vez, hay que fijarse bien el tema de las comas, punto y coma y punto para separadores de columna y decimales.
+En el directorio `lib/` del proyecto hay un [script](https://github.com/idatosabiertos/ATuServicio/blob/master/lib/convert.sh) `convert.sh` que convierte todos los archivos CSV de su encoding a utf-8 para Ruby. A su vez, es importante tener cuidado con las comas y/o punto y comas que se utilicen en especial en separadores de columna y decimales.
 
-## Logos
-
-Los logos deben ir en el directorio `app/assets/images/logos` con el siguiente formato de nombre:
+## Logos para cada proveedor de salud
+Los [logos](https://github.com/idatosabiertos/ATuServicio/tree/master/app/assets/images/logos) deben ir en el directorio `app/assets/images/logos` con el siguiente formato de nombre:
 
 ```ruby
 "#{provider.id}-solo-letras-minusculas.png"
 ```
-
 Archivos PNG nombre sólo letras (sin acentos ni símbolos) y separado del ID de proveedor (por practicidad).
+Ej: 1062-circulo-catolico.png
 
 ## Dependencias
 ATuServicio usa código fuente de los siguientes proyectos:
