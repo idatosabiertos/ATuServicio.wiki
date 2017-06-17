@@ -24,6 +24,19 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 5. `bundle exec puma -C config/puma.rb`
 6. Navegar a http://localhost:3000
 
+## Variables de Ambiente
+   **Servidor PUMA**, [más info](https://devcenter.heroku.com/articles/deploying-rails-applications-with-the-puma-web-server)  
+   - PORT - puerto en el que levantará el servidor de aplicación PUMA, de lo contrario levantará en el puerto 3000.
+   - WEB_CONCURRENCY - en caso de no setearse su valor por defecto es 2.
+   - MAX_THREADS - en caso de no setearse su valor por defecto es 5.
+   
+   **Producción RACK_ENV=production** (por defecto su modo es development)
+   - ATUSERVICIO_DB - nombre de la base de datos.
+   - ATUSERVICIO_DB_USER - nombre de usuario del servidor de base de datos.
+   - ATUSERVICIO_DB_PASSWORD- nombre de usuario del servidor de base de datos.
+   - ATUSERVICIO_DB_HOST - nombre o IP del host donde se encuentra el servidor de base de datos.
+
+
 
 ## Diagrama de base de datos [/db/schema.rb](https://github.com/idatosabiertos/ATuServicio/blob/develop/db/schema.rb)
 
@@ -43,7 +56,7 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 
 
 ## Datos
-[Los datos utilizados](https://catalogodatos.gub.uy/dataset/movilidad-regulada-2016) son extraídos anualmente del [catálogo de datos abiertos de Uruguay](https://catalogodatos.gub.uy)
+[Los datos utilizados](https://catalogodatos.gub.uy/dataset/movilidad-regulada-2016) son extraídos anualmente del [catálogo de datos abiertos de Uruguay](https://catalogodatos.gub.uy).
 
 ### Archivos CSV 
 
@@ -59,10 +72,10 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 ### Mapeo CSV - base de datos
 En [/config/metadata.yml](https://github.com/idatosabiertos/ATuServicio/blob/master/config/metadata.yml) encontramos el mapeo de las columnas de cada CSV a su tabla correspondiente en la base de datos, en donde por cada archivo se tiene:
 
-   * `title` - Nombre del archivo CSV (Ejemplo: "Estructura", "Metas Asistenciales") 
-   * `description` - Nombre de la columna en el CSV
-   * `columns` - Nombre de la columna en el objeto (y la BD)
-   * `definition` - Los tipos de cada columna (text, boolean, decimal, etc)
+   * `title` - Nombre del archivo CSV (Ejemplo: "Estructura", "Metas Asistenciales").
+   * `description` - Nombre de la columna en el CSV.
+   * `columns` - Nombre de la columna en el objeto (y la BD).
+   * `definition` - Los tipos de cada columna (text, boolean, decimal, etc).
 
 
 ### Importando los datos
@@ -75,7 +88,9 @@ Los [logos](https://github.com/idatosabiertos/ATuServicio/tree/master/app/assets
 "#{provider.id}-solo-letras-minusculas.png"
 ```
 Archivos PNG nombre sólo letras (sin acentos ni símbolos) y separado del ID de proveedor (por practicidad).
-Ej: 1062-circulo-catolico.png
+**Ej: 1062-circulo-catolico.png**
+
+
 
 ## Dependencias
 ATuServicio usa código fuente de los siguientes proyectos:
