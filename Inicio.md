@@ -57,6 +57,7 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 
 ## Datos
 [Los datos utilizados](https://catalogodatos.gub.uy/dataset/movilidad-regulada-2016) son extraídos anualmente del [catálogo de datos abiertos de Uruguay](https://catalogodatos.gub.uy).
+Por mas información acerca del significado de cada indicador revise la [guía metodológica](https://github.com/idatosabiertos/ATuServicio/blob/master/public/guia_metodologica_2017.pdf).
 
 ### Archivos CSV 
 
