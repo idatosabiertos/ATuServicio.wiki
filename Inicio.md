@@ -30,7 +30,7 @@ Previamente debe haber instalado [Vagrant](https://www.vagrantup.com/downloads.h
 1. `git clone https://github.com/idatosabiertos/ATuServicio.git`
 2. `cd ATuServicio/vagrant`
 3. `vagrant up` // levanta una maquina virtual con todas las dependencias, configuraciones necesarias e instala la aplicación.
-4. Navegar a http://12.168.54.4:8080 en la maquina host.
+4. Navegar a http://localhost:8080 en la maquina host.
 
 ## Variables de Ambiente
    **Servidor PUMA**, [más info](https://devcenter.heroku.com/articles/deploying-rails-applications-with-the-puma-web-server)  
