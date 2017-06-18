@@ -26,7 +26,7 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 6. Navegar a http://localhost:3000
 
 ### Vagrant  [/vagrant](https://github.com/idatosabiertos/ATuServicio/tree/master/vagrant)
-Previamente debe haber instalado [Vagrant](https://www.vagrantup.com/downloads.html) y [VirtualBox].(https://www.virtualbox.org/wiki/Downloads)
+Previamente debe haber instalado [Vagrant](https://www.vagrantup.com/downloads.html) y [VirtualBox](https://www.virtualbox.org/wiki/Downloads).
 1. `git clone https://github.com/idatosabiertos/ATuServicio.git`
 2. `cd ATuServicio/vagrant`
 3. `vagrant up` // levanta una maquina virtual con todas las dependencias, configuraciones necesarias e instala la aplicación.
