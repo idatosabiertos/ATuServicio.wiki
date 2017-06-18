@@ -26,7 +26,7 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 
 ## Variables de Ambiente
    **Servidor PUMA**, [más info](https://devcenter.heroku.com/articles/deploying-rails-applications-with-the-puma-web-server)  
-   - PORT - puerto en el que levantará el servidor de aplicación PUMA, de lo contrario levantará en el puerto 3000.
+   - PORT - en caso de no setearse levantará en el puerto 3000.
    - WEB_CONCURRENCY - en caso de no setearse su valor por defecto es 2.
    - MAX_THREADS - en caso de no setearse su valor por defecto es 5.
    
@@ -80,6 +80,9 @@ En [/config/metadata.yml](https://github.com/idatosabiertos/ATuServicio/blob/mas
 
 ### Importando los datos
 En el directorio `lib/` del proyecto hay un [script](https://github.com/idatosabiertos/ATuServicio/blob/master/lib/convert.sh) `convert.sh` que convierte todos los archivos CSV de su encoding a utf-8 para Ruby. A su vez, es importante tener cuidado con las comas y/o punto y comas que se utilicen en especial en separadores de columna y decimales.
+
+### Migración de datos
+Los archivos CSV utilizados por cada año se encuentran almacenados en [/db/data](https://github.com/idatosabiertos/ATuServicio/tree/master/db/data), así como los scripts de migración usados para contemplar los cambios en dichos datos por cada año estan en [/db/migrate](https://github.com/idatosabiertos/ATuServicio/tree/master/db/migrate).
 
 ## Logos para cada proveedor de salud
 Los [logos](https://github.com/idatosabiertos/ATuServicio/tree/master/app/assets/images/logos) deben ir en el directorio `app/assets/images/logos` con el siguiente formato de nombre:
