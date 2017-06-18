@@ -13,7 +13,8 @@ Sistema para visualización de datos del Sistema Nacional Integrado de Salud des
 	 - `rvm use 2.2.4`
 3. **Bundle** 
 	 - `gem install bundler --conservative`
-
+4. **NodeJS**
+	 - `apt get install -y nodejs npm`
 
 ## Instalación
 
