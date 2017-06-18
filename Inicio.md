@@ -194,3 +194,6 @@ Copyright 2008, 2014 jQuery Foundation, Inc. and other contributors
 Released under the MIT license
 http://jquery.org/license
 ```
+
+## Integración continua
+ATuServicio utiliza [Travis CI](https://travis-ci.org/idatosabiertos/ATuServicio), integración continua para corroborar que el proyecto se construye correctamente en cada push.
