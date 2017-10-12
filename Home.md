@@ -1,6 +1,6 @@
 # A Tu Servicio
 
-System of data visualization of the National Integrated Health System developed by [DATA](https://www.datauy.org/) in agreement with the ** DGSNIS ** of the [Ministry of Public Health](http://www.msp.gub.uy/) with the support of the Latin American Initiative for Open Data [ILDA](https://www.idatosabiertos.org/).
+System of data visualization of the National Integrated Health System developed by [DATA](https://www.datauy.org/) in agreement with the **DGSNIS** of the [Ministry of Public Health](http://www.msp.gub.uy/) with the support of the Latin American Initiative for Open Data [ILDA](https://www.idatosabiertos.org/).
 
 
 ## REQUIREMENTS
@@ -86,7 +86,7 @@ Under [/config/metadata.yml](https://github.com/adatosabiertos/ATuServicio/blob/
    * `title` - CSV file name (Example:" Structure "," Assistance Goals ").  
    * `description` - Name of the column in the CSV.  
    * `columns` - Name of the column in the object (and the DB).  
-   * ``definition` - The types of each column (text, boolean, decimal, etc).  
+   * `definition` - The types of each column (text, boolean, decimal, etc).  
 
 
 ### Importing Data
@@ -96,10 +96,11 @@ In the `lib /` directory of the project there is a [script](https://github.com/a
 The CSV files used for each year are stored in [/db/data](https://github.com/adatosabiertos/ATuServicio/tree/master/db/data), as well as the migration scripts used to contemplate the changes in that data for each year are in [/db/migrate](https://github.com/adatosabiertos/ATuServicio/tree/master/db/migrate).
 
 ## Logos for each health care provider
-[logos] (https://github.com/adatosabiertos/ATuServicio/tree/master/app/assets/images/logos) must be stored into `app / assets / images / logos` directory in the following format:
+[Logos](https://github.com/adatosabiertos/ATuServicio/tree/master/app/assets/images/logos) must be stored into `app/assets/images/logos` directory in the following format:
 
-ruby  
-"# {provider.id} -only-lower-letters.png"    
+```ruby
+"# {provider.id} -only-lower-letters.png"  
+```
 PNG files name only letters (without accents or symbols) and separated from the provider ID (for convenience).  
 **Eg .: 1062-Circulo-Catolico.png**  
 
@@ -197,4 +198,4 @@ http://jquery.org/license
 ```
 
 ## Continuous Integration
-ATuServicio uses [Travis CI] (https://travis-ci.org/adatosabiertos/ATuServicio), continuous integration to corroborate that the project is constructed correctly in each push.
+ATuServicio uses [Travis CI](https://travis-ci.org/adatosabiertos/ATuServicio), continuous integration to corroborate that the project is constructed correctly in each push.
