@@ -1,6 +1,6 @@
 # A Tu Servicio
 
-System of data visualization of the National Integrated Health System developed by [DATA](https://www.datauy.org/) in agreement with the ** DGSNIS ** of the [Ministry of Public Health](http: // www .msp.gub.uy /) with the support of the Latin American Initiative for Open Data [ILDA](https://www.idatosabiertos.org/).
+System of data visualization of the National Integrated Health System developed by [DATA](https://www.datauy.org/) in agreement with the ** DGSNIS ** of the [Ministry of Public Health](http://www.msp.gub.uy/) with the support of the Latin American Initiative for Open Data [ILDA](https://www.idatosabiertos.org/).
 
 
 ## REQUIREMENTS
@@ -40,7 +40,7 @@ REQUIREMENTS: [Vagrant](https://www.vagrantup.com/downloads.html) && [VirtualBox
    - WEB_CONCURRENCY - default value is 2.
    - MAX_THREADS - default value is 5.
    
-   ** RACK_ENV = production ** (default value is development)
+   **RACK_ENV = production** (default value is development)
    - ATUSERVICIO_DB - name of the database.
    - ATUSERVICIO_DB_USER - user name of the database server.
    - ATUSERVICIO_DB_PASSWORD - password of the database server.
@@ -66,27 +66,27 @@ REQUIREMENTS: [Vagrant](https://www.vagrantup.com/downloads.html) && [VirtualBox
 
 
 ## DATA
-[The data used](https://catalogodatos.gub.uy/dataset/movilidad-regulada-2016) is extracted annually from the [open data catalog of Uruguay] (https://catalogodatos.gub.uy).
-For more information about the meaning of each indicator, review the [methodological guide] (https://github.com/idatosabiertos/ATuServicio/blob/master/public/guia_metodologica_2017.pdf).
+[The data used](https://catalogodatos.gub.uy/dataset/movilidad-regulada-2016) is extracted annually from the [open data catalog of Uruguay](https://catalogodatos.gub.uy).  
+For more information about the meaning of each indicator, review the [methodological guide](https://github.com/idatosabiertos/ATuServicio/blob/master/public/guia_metodologica_2017.pdf).
 
 ### CSV Files 
 
-1. ** structure.csv ** Supplier structure data. Used to import providers (ASSE, Espanola, Casmu, etc.), maped to object ** Provider **.
-2. ** host.csv ** Host data (id, address, department, locality, level, services), Data maped to object ** Site **.
-3. ** goals.csv ** Assistance goals (percentage of affiliates, etc.). Data maped to object ** Provider **.
-4. ** prices.csv ** Tickets prices for medicines, consultations, others. Data maped to object ** Provider **.
-5. ** wait_times.csv ** Wait times. Maped object ** Provider **.
-6. ** satisfaccion_derechos.csv ** Satisfaction of user rights (conformity with availability, evaluation of waiting times, etc.). Data maped to object ** Provider **.
-7. ** rrhh.csv ** Human resources, general practitioners, family, etc. Data maped to object ** Provider **.
-8. ** request_consultations.csv ** Request for consultations (reservation face-to-face, telephone, web). Data maped to object ** Provider **.
+1. **structure.csv** Supplier structure data. Used to import providers (ASSE, Espanola, Casmu, etc.), maped to object **Provider**.
+2. **host.csv** Host data (id, address, department, locality, level, services), Data maped to object **Site**.
+3. **goals.csv** Assistance goals (percentage of affiliates, etc.). Data maped to object **Provider**.
+4. **prices.csv** Tickets prices for medicines, consultations, others. Data maped to object **Provider**.
+5. **wait_times.csv** Wait times. Maped object **Provider**.
+6. **satisfaccion_derechos.csv** Satisfaction of user rights (conformity with availability, evaluation of waiting times, etc.). Data maped to object **Provider**.
+7. **rrhh.csv** Human resources, general practitioners, family, etc. Data maped to object **Provider**.
+8. **request_consultations.csv** Request for consultations (reservation face-to-face, telephone, web). Data maped to object **Provider**.
 
 ### Mapping CSV - Database
 Under [/config/metadata.yml](https://github.com/adatosabiertos/ATuServicio/blob/master/config/metadata.yml) we find the mapping of the columns of each CSV to its corresponding table in the database, where for each file you have:
 
-   * `title` - CSV file name (Example:" Structure "," Assistance Goals ").
-   * `description` - Name of the column in the CSV.
-   * `columns` - Name of the column in the object (and the DB).
-   * ``definition` - The types of each column (text, boolean, decimal, etc).
+   * `title` - CSV file name (Example:" Structure "," Assistance Goals ").  
+   * `description` - Name of the column in the CSV.  
+   * `columns` - Name of the column in the object (and the DB).  
+   * ``definition` - The types of each column (text, boolean, decimal, etc).  
 
 
 ### Importing Data
@@ -98,11 +98,10 @@ The CSV files used for each year are stored in [/db/data](https://github.com/ada
 ## Logos for each health care provider
 [logos] (https://github.com/adatosabiertos/ATuServicio/tree/master/app/assets/images/logos) must be stored into `app / assets / images / logos` directory in the following format:
 
-ruby
-"# {provider.id} -only-lower-letters.png"
-(I.e.
-PNG files name only letters (without accents or symbols) and separated from the provider ID (for convenience).
-** Eg .: 1062-Circulo-Catolico.png **
+ruby  
+"# {provider.id} -only-lower-letters.png"    
+PNG files name only letters (without accents or symbols) and separated from the provider ID (for convenience).  
+**Eg .: 1062-Circulo-Catolico.png**  
 
 
 ## Dependencies
