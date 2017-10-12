@@ -90,7 +90,7 @@ Under [/config/metadata.yml](https://github.com/adatosabiertos/ATuServicio/blob/
 
 
 ### Importing Data
-In the `lib /` directory of the project there is a [script](https://github.com/adatosabiertos/ATuService/blob/master/lib/convert.sh) `convert.sh` that converts all CSV files from your encoding to an utf-8 encoding for Ruby. It is important to be careful with commas and / or semicolons that are used especially in column separators and decimals.
+Under `lib /` directory, there is a [script](https://github.com/adatosabiertos/ATuService/blob/master/lib/convert.sh) `convert.sh` that converts all CSV files from your encoding to an utf-8 encoding for Ruby. It is important to be careful with commas and / or semicolons that are used especially in column separators and decimals.
 
 ### Data migration
 The CSV files used for each year are stored in [/db/data](https://github.com/adatosabiertos/ATuServicio/tree/master/db/data), as well as the migration scripts used to contemplate the changes in that data for each year are in [/db/migrate](https://github.com/adatosabiertos/ATuServicio/tree/master/db/migrate).
